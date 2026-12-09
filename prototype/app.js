@@ -45,3 +45,23 @@ if (config.widgetEnabled) {
     status.textContent = 'Демо-расписание пока не загрузилось. Откройте его по ссылке ниже.';
   }, 20000);
 }
+
+const menuToggle = $('menu-toggle');
+const mainNav = $('main-nav');
+function closeMenu() {
+  mainNav.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+menuToggle.addEventListener('click', () => {
+  const open = mainNav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+mainNav.addEventListener('click', e => {
+  if (e.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
