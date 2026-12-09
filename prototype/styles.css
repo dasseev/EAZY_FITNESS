@@ -48,12 +48,11 @@ nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .menu-toggle { display: none; }
 
-/* Фотоэкран. Узкий градиент только на прямом нижнем крае. */
+/* Фотоэкран с геометрическим волнообразным краем. */
 .hero { position: relative; isolation: isolate; min-height: 790px; height: 100svh; max-height: 980px; display: flex; align-items: center; padding: 160px var(--inset) 170px; overflow: hidden; background: var(--chocolate); color: var(--cream); }
 .hero-media { position: absolute; z-index: -2; inset: 0; }
 .hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: #3f33294d; pointer-events: none; }
-.hero::before { content: ''; position: absolute; z-index: 0; inset: auto 0 0; height: 30px; background: linear-gradient(to bottom, #e8e5da00, var(--cream)); pointer-events: none; }
 .hero-copy { position: relative; z-index: 1; max-width: 820px; }
 h1 { font: 400 clamp(54px, 6.2vw, 100px)/1.06 'Open Sans', sans-serif; letter-spacing: -.055em; margin-bottom: 28px; }
 h1 em { color: var(--pink); }
@@ -126,9 +125,8 @@ h1 em { color: var(--pink); }
 .partner-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; max-width: 300px; }
 .partner-actions .button,.partner-actions .secondary { min-height: 50px; width: 100%; }
 
-/* Прямой стык розового раздела и подвала смягчён узкой полосой. */
+/* Цветные разделы соединяются волнообразными краями. */
 footer { position: relative; padding: 80px var(--inset) 30px; background: var(--chocolate); color: var(--cream); }
-footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 22px; background: linear-gradient(to bottom, var(--pink), var(--chocolate)); pointer-events: none; }
 .footer-invitation { font: 400 clamp(40px, 5.5vw, 78px)/1.12 'Open Sans', sans-serif; letter-spacing: -.04em; padding-bottom: 45px; }
 .footer-invitation em { color: var(--pink); }
 .footer-bottom { border-top: 1px solid #e8e5da55; padding-top: 25px; }
@@ -164,7 +162,6 @@ footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 22px;
   .hero { min-height: 850px; height: 100svh; max-height: 1100px; align-items: flex-end; padding: 180px 6% 190px; }
   .hero-media img { object-position: 69% center; }
   .hero::after { background: #3f332966; }
-  .hero::before { height: 24px; }
   h1 { font-size: clamp(40px, 9.6vw, 64px); }
   .hero .eyebrow { max-width: 230px; font-size: 12px; }
   .hero .lead { max-width: 310px; font-size: 16px; }
@@ -219,4 +216,27 @@ footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 22px;
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
+}
+
+/* Геометрия переходов: сплошная заливка SVG, без размытия. */
+.section-wave { position: absolute; left: 0; display: block; width: 100%; height: 72px; pointer-events: none; z-index: 0; }
+.hero-wave { bottom: 114px; color: var(--cream); }
+.hero { padding-bottom: 245px; min-height: 850px; }
+.hero-bottom { bottom: 0; left: 0; right: 0; min-height: 115px; padding: 20px var(--inset); background: var(--cream); color: var(--chocolate); align-items: center; }
+.course-head .eyebrow { background: var(--pink); }
+.course-head h2 { font-family: 'Noto Sans', sans-serif; font-weight: 800; font-size: clamp(65px, 10.6vw, 150px); letter-spacing: -.06em; }
+#partners { position: relative; border-radius: 0; padding-top: 115px; }
+.wave-top { top: -1px; }
+.partners-wave { color: var(--cream); }
+.footer-wave { color: var(--pink); }
+#partners> :not(svg), footer> :not(svg) { position: relative; z-index: 1; }
+footer { padding-top: 115px; }
+@media (max-width:700px) {
+  .hero { min-height: 920px; padding-bottom: 245px; }
+  .section-wave { height: 48px; }
+  .hero-wave { bottom: 114px; }
+  .hero-bottom { left: 0; right: 0; bottom: 0; padding: 18px 6%; }
+  .course-head h2 { font-size: clamp(42px, 12.2vw, 76px); }
+  #partners { border-radius: 0; padding-top: 85px; }
+  footer { padding-top: 85px; }
 }
