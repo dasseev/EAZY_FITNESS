@@ -8,7 +8,6 @@ secrets/
 credentials/
 
 # Local tools and generated files
-.netlify/
 node_modules/
 __pycache__/
 *.pyc
