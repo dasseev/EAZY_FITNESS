@@ -63,6 +63,7 @@ h1 em { color: var(--pink); }
 .hero-bottom span { display: block; margin-top: 9px; font-size: 14px; line-height: 1.5; }
 
 /* Свободная композиция текста и оригинальной фотографии. */
+.approach { padding-top: 56px; }
 .approach h2 { max-width: 900px; }
 .approach-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 9%; align-items: center; margin-top: 50px; }
 .approach-words { max-width: 510px; }
@@ -171,6 +172,7 @@ footer { position: relative; padding: 80px var(--inset) 30px; background: var(--
   .section-label { font-size: 11px; letter-spacing: .7px; margin-bottom: 30px; }
   .section-label span:last-child { max-width: 130px; text-align: right; }
   h2 { font-size: clamp(33px, 7.9vw, 46px); }
+  .approach { padding-top: 42px; }
   .approach-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
   .approach-words { max-width: none; }
   .approach-note { padding: 26px; max-width: none; border-radius: 24px 24px 50px 24px; }
@@ -219,9 +221,9 @@ footer { position: relative; padding: 80px var(--inset) 30px; background: var(--
 
 /* Геометрия переходов: сплошная заливка SVG, без размытия. */
 .section-wave { position: absolute; left: 0; display: block; width: 100%; height: 72px; pointer-events: none; z-index: 0; }
-.hero-wave { bottom: 114px; color: var(--cream); }
+.hero-wave { bottom: -1px; color: var(--cream); }
 .hero { padding-bottom: 245px; min-height: 850px; }
-.hero-bottom { bottom: 0; left: 0; right: 0; min-height: 115px; padding: 20px var(--inset); background: var(--cream); color: var(--chocolate); align-items: center; }
+.hero-bottom { bottom: 96px; left: var(--inset); right: var(--inset); min-height: 0; padding: 0; background: transparent; color: var(--cream); align-items: center; }
 .course-head .eyebrow { background: var(--pink); }
 .course-head h2 { font-family: 'Noto Sans', sans-serif; font-weight: 800; font-size: clamp(65px, 10.6vw, 150px); letter-spacing: -.06em; }
 #partners { position: relative; border-radius: 0; padding-top: 115px; }
@@ -233,8 +235,8 @@ footer { padding-top: 115px; }
 @media (max-width:700px) {
   .hero { min-height: 920px; padding-bottom: 245px; }
   .section-wave { height: 48px; }
-  .hero-wave { bottom: 114px; }
-  .hero-bottom { left: 0; right: 0; bottom: 0; padding: 18px 6%; }
+  .hero-wave { bottom: -1px; }
+  .hero-bottom { left: 6%; right: 6%; bottom: 90px; padding: 0; }
   .course-head h2 { font-size: clamp(42px, 12.2vw, 76px); }
   #partners { border-radius: 0; padding-top: 85px; }
   footer { padding-top: 85px; }
