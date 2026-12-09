@@ -1,0 +1,23 @@
+Правки по замечаниям · 9 декабря 2026
+
+Удалены служебная панель и объясняющие надписи в партнёрах и подвале.
+Меню закреплено и не исчезает при переходах по разделам; учтён отступ якорей.
+В первом экране убраны названия городов слева. Имя Дарьи увеличено, шрифт Noto Sans.
+Текст и цитата о подходе помещены на цветные панели.
+Повторная фотография EROFLEX и подпись «Твоё тело. Твоё время.» удалены.
+Характеристики курса оформлены определениями, а не похожими на кнопки метками.
+Расписание встроено только виджетом, без внешних ссылок и переключателя.
+Метка «Демо-расписание» сохранена, поскольку это пока данные тестового клуба.
+При недоступности загрузчика можно повторить загрузку страницы кнопкой.
+Кнопки партнёров стоят друг под другом. Они отключены до получения настоящих ссылок и промокодов; тестовый промокод удалён.
+Логотип по-прежнему не используется.
+
+Фотография
+Инструмент: встроенный ImageGen, редактирование предоставленных изображений.
+Оригиналы не перезаписаны. Результат: prototype/assets/daria-hero-retouched.webp.
+Сохранён исходник генерации: D:/.codex/generated_images/01a1fac9-a3e0-7060-95d4-05d48fa12fa9/exec-de34cd98-26ff-4cd4-a9f5-20528b432001.png
+Редактирование включает восстановление деталей и реконструкцию расширенного фона.
+Это результат обработки ИИ, не новый оригинальный фотоснимок.
+
+Полный запрос ImageGen:
+Use case: identity-preserve photographic restoration and compositing. Edit inputs: image 1 is the original pink-tinted photograph and original outdoor setting (grass, brick facade and windows); image 2 is the same woman's natural-color cutout and exact reference for identity, facial features, body shape, olive green sports outfit, white smartwatch and white/green shoes. Produce ONE polished natural-color landscape photograph for the hero of her own fitness website. Restore sharpness and realistic detail conservatively, remove the pink wash from the setting, gently improve daylight exposure. Preserve her exact recognizable face, age, pose, hand position, anatomy, body proportions, hairstyle, clothes and accessories. Do not beautify, slim, change facial structure or turn her into a different model. Same grass and same brick building setting, no invented yoga studio, gym or equipment. Keep her full existing low side-lunge/prayer pose, entire hands and both shoes in frame. Extend the existing backdrop naturally to a wide 3:2 landscape composition: woman mostly in right half, left half calm dark-ish brick/soft background negative space for white website copy. Natural subdued olive, warm brick and neutral tones, authentic editorial photograph, soft daylight, realistic skin texture. No text, logos, watermarks or graphic overlays. Opaque photographic background, no transparency.
