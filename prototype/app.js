@@ -23,3 +23,25 @@ $('copy-code').addEventListener('click', async () => {
 $('clear-events').addEventListener('click',()=>{events=[];renderEvents();});
 $('analytics-status').textContent='События ниже хранятся только в памяти этой вкладки. Внешний счётчик не подключён. После обновления список очистится.';
 renderEvents();
+
+// Если сервис недоступен, не оставляем пустую область расписания.
+if (config.widgetEnabled) {
+  const mount = $('widget-mount');
+  const status = $('widget-status');
+  const restoreWidget = () => {
+    if (!mount.querySelector('iframe')) return false;
+    mount.hidden = false;
+    status.hidden = true;
+    return true;
+  };
+  const observer = new MutationObserver(() => {
+    if (restoreWidget()) observer.disconnect();
+  });
+  observer.observe(mount, {childList: true, subtree: true});
+  if (restoreWidget()) observer.disconnect();
+  window.setTimeout(() => {
+    if (restoreWidget()) return;
+    mount.hidden = true;
+    status.textContent = 'Демо-расписание пока не загрузилось. Откройте его по ссылке ниже.';
+  }, 20000);
+}
