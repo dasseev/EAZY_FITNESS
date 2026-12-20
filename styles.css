@@ -222,7 +222,7 @@ img { display: block; max-width: 100%; }
 .hero-credit { text-align: right; font: 650 20px/1.4 var(--font-display); }
 .hero-credit span { font: 400 16px/1.5 var(--font-body); display: block; }
 
-.gateway-section { padding-block: 24px 0; }
+.gateway-section { padding-block: clamp(32px, 4vw, 64px); }
 .gateway-grid { width: min(calc(100% - 2 * var(--gutter)), 1720px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .gateway { min-height: clamp(420px, 33vw, 630px); overflow: clip; padding: clamp(30px, 3.4vw, 64px); display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); align-items: center; gap: 12px; }
 .gateway-fitness { background: var(--eazy-lime); border-radius: 26% 28px 28px 28px / 20% 28px 28px 28px; }
@@ -317,7 +317,7 @@ img { display: block; max-width: 100%; }
 .price-list small { display: block; font-size: 15px; margin-top: 4px; }
 .price-group .button { align-self: start; margin-top: auto; }
 
-.schedule { background: var(--beige); }
+.schedule { background: var(--beige); padding-block: clamp(48px, 6vw, 88px); }
 #widget-panel { border: 1px solid var(--line); padding: clamp(12px, 3vw, 32px); }
 .widget-caption { margin-bottom: 16px; font-size: 17px; }
 #widget-status { margin: 16px 0; }

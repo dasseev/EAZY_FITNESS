@@ -10,10 +10,10 @@
   <meta property="og:title" content="EAZY FITNESS — движение в удовольствие">
   <meta property="og:description" content="Авторские тренировки для женщин, онлайн-курсы и занятия в Казани и Усадах.">
   <meta property="og:locale" content="ru_RU">
-  <link rel="stylesheet" href="styles.css?v=20261220-9">
+  <link rel="stylesheet" href="styles.css?v=20261220-10">
   <link rel="preload" as="font" href="assets/geom-regular.woff2" type="font/woff2" crossorigin>
   <script defer src="assets/vendor/anime.umd.min.js"></script>
-  <script defer src="app.js?v=20261220-9"></script>
+  <script defer src="app.js?v=20261220-10"></script>
   <script async defer src="https://wg.sportpriority.com/loader.js"></script>
 </head>
 <body>
@@ -23,13 +23,14 @@
       <a class="site-name" href="#home" aria-label="EAZY FITNESS, на главную">EAZY FITNESS</a>
       <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Меню <span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
       <nav id="main-nav" aria-label="Основная навигация">
-        <a href="#approach">О Дарье</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#prices">Цены</a>
         <a href="#online-course">Курсы</a>
         <a href="#directions">Тренировки</a>
-        <a href="#schedule">Расписание</a>
+        <a href="#approach">О Дарье</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <a class="button header-cta" href="#online-course"><span class="hug-surface">Выбрать курс<span class="hug-fill" aria-hidden="true">Выбрать курс</span></span></a>
+      <a class="button header-cta" href="#schedule"><span class="hug-surface">Записаться<span class="hug-fill" aria-hidden="true">Записаться</span></span></a>
     </div>
   </header>
   <main id="main-content">
@@ -42,8 +43,8 @@
             <h1 id="main-heading">Авторские тренировки<br>для женщин</h1>
             <p>Онлайн и в залах Казани и Усад.</p>
             <div class="hero-actions">
-              <a class="button" href="#online-course"><span class="hug-surface">Выбрать курс<span class="hug-fill" aria-hidden="true">Выбрать курс</span></span></a>
-              <a class="text-link hero-secondary" href="#schedule"><span class="hug-surface">Расписание<span class="hug-fill" aria-hidden="true">Расписание</span></span></a>
+              <a class="button" href="#schedule"><span class="hug-surface">Записаться<span class="hug-fill" aria-hidden="true">Записаться</span></span></a>
+              <a class="text-link hero-secondary" href="#online-course"><span class="hug-surface">Выбрать курс<span class="hug-fill" aria-hidden="true">Выбрать курс</span></span></a>
             </div>
           </div>
         </div>
@@ -51,6 +52,47 @@
           <div class="hero-art-frame"><div class="hero-art-depth"><img class="hero-art-image" src="assets/daria-ring.webp" alt="Дарья Задорина в растяжке на круглой конструкции" width="1254" height="1254" fetchpriority="high"></div></div>
           <figcaption class="hero-credit">Дарья Задорина<span>Фитнес-тренер, автор женских программ</span></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="schedule" class="schedule section-space">
+      <div class="content-width">
+        <div class="section-heading"><h2>Расписание<br><span class="heading-italic">тренировок</span></h2><p>Казань, пр. Победы, 46<br>Усады, ул. Южная, 1</p></div>
+        <div id="widget-panel">
+          <p class="widget-caption">Демонстрационное расписание Sport Priority</p>
+          <p id="widget-status" class="note" role="status">Загружаем расписание…</p>
+          <div id="widget-mount" tabindex="0" role="region" aria-label="Расписание занятий с внутренней прокруткой" aria-busy="true"><div data-sportpriority-widget-id="c335c0015f1244f992b2e03455e38a95"></div></div>
+          <button id="widget-retry" class="button" hidden><span class="hug-surface">Попробовать ещё раз<span class="hug-fill" aria-hidden="true">Попробовать ещё раз</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="prices section-space">
+      <div class="content-width">
+        <div class="section-heading prices-heading"><h2>Стоимость<br><span class="heading-italic">занятий</span></h2><p>Абонемент действует месяц с первого посещения. Есть подарочные сертификаты.</p></div>
+        <div class="price-columns">
+          <article class="price-group price-eazy">
+            <h3>EAZY FITNESS</h3>
+            <dl class="price-list">
+              <div><dt>Пробное или разовое занятие</dt><dd>750 ₽</dd></div>
+              <div><dt>4 тренировки</dt><dd>3 000 ₽</dd></div>
+              <div><dt>8 тренировок</dt><dd>4 500 ₽</dd></div>
+              <div><dt>12 тренировок</dt><dd>5 500 ₽</dd></div>
+              <div><dt>Безлимит</dt><dd>7 000 ₽</dd></div>
+            </dl>
+            <a class="button" href="#schedule"><span class="hug-surface">Посмотреть расписание<span class="hug-fill" aria-hidden="true">Посмотреть расписание</span></span></a>
+          </article>
+          <article class="price-group price-eroflex">
+            <h3>EROFLEX</h3>
+            <dl class="price-list">
+              <div><dt>Пробное или разовое занятие</dt><dd>1 500 ₽</dd></div>
+              <div><dt>4 тренировки</dt><dd>5 000 ₽</dd></div>
+              <div><dt>8 тренировок</dt><dd>8 000 ₽</dd></div>
+              <div><dt>Комбо: 8 EROFLEX + 4 мобилити <small>пр. Победы, 46</small></dt><dd>10 000 ₽</dd></div>
+            </dl>
+            <a class="button" href="#schedule"><span class="hug-surface">Посмотреть расписание<span class="hug-fill" aria-hidden="true">Посмотреть расписание</span></span></a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -72,24 +114,6 @@
           </div>
           <figure class="gateway-media"><img class="gateway-flower" src="assets/eroflex-flower.webp" alt="" width="1254" height="1254" loading="lazy"></figure>
         </article>
-      </div>
-    </section>
-
-    <section id="approach" class="approach section-space">
-      <div class="content-width about-layout">
-        <div class="about-main">
-          <h2>Почувствуй<br><span class="heading-italic">своё тело</span></h2>
-          <div class="about-text">
-            <p class="lead">Дарья Задорина</p>
-            <p>Дипломированный фитнес-тренер, инструктор групповых программ, интим-коуч и разработчик авторских методик для здоровья женщин.</p>
-            <p>Родилась и живёт в Казани, имеет высшее образование в области психологии управления персоналом, воспитывает двоих детей.</p>
-            <p>В основе тренировок — женская анатомия, движение под музыку и внимание к ощущениям. Дарья объясняет, как устроено тело и зачем нужно каждое упражнение.</p>
-          </div>
-        </div>
-        <figure class="about-photo">
-          <img src="assets/daria-trainer.webp" alt="Дарья Задорина готовится к тренировке" width="960" height="1280" loading="lazy">
-        </figure>
-        <blockquote class="about-quote"><p>«Заботься о себе так, как ты заботишься о других».</p><cite>Дарья Задорина</cite></blockquote>
       </div>
     </section>
 
@@ -179,44 +203,21 @@
       </div>
     </section>
 
-    <section id="prices" class="prices section-space">
-      <div class="content-width">
-        <div class="section-heading prices-heading"><h2>Стоимость<br><span class="heading-italic">занятий</span></h2><p>Абонемент действует месяц с первого посещения. Есть подарочные сертификаты.</p></div>
-        <div class="price-columns">
-          <article class="price-group price-eazy">
-            <h3>EAZY FITNESS</h3>
-            <dl class="price-list">
-              <div><dt>Пробное или разовое занятие</dt><dd>750 ₽</dd></div>
-              <div><dt>4 тренировки</dt><dd>3 000 ₽</dd></div>
-              <div><dt>8 тренировок</dt><dd>4 500 ₽</dd></div>
-              <div><dt>12 тренировок</dt><dd>5 500 ₽</dd></div>
-              <div><dt>Безлимит</dt><dd>7 000 ₽</dd></div>
-            </dl>
-            <a class="button" href="#schedule"><span class="hug-surface">Посмотреть расписание<span class="hug-fill" aria-hidden="true">Посмотреть расписание</span></span></a>
-          </article>
-          <article class="price-group price-eroflex">
-            <h3>EROFLEX</h3>
-            <dl class="price-list">
-              <div><dt>Пробное или разовое занятие</dt><dd>1 500 ₽</dd></div>
-              <div><dt>4 тренировки</dt><dd>5 000 ₽</dd></div>
-              <div><dt>8 тренировок</dt><dd>8 000 ₽</dd></div>
-              <div><dt>Комбо: 8 EROFLEX + 4 мобилити <small>пр. Победы, 46</small></dt><dd>10 000 ₽</dd></div>
-            </dl>
-            <a class="button" href="#schedule"><span class="hug-surface">Посмотреть расписание<span class="hug-fill" aria-hidden="true">Посмотреть расписание</span></span></a>
-          </article>
+    <section id="approach" class="approach section-space">
+      <div class="content-width about-layout">
+        <div class="about-main">
+          <h2>Почувствуй<br><span class="heading-italic">своё тело</span></h2>
+          <div class="about-text">
+            <p class="lead">Дарья Задорина</p>
+            <p>Дипломированный фитнес-тренер, инструктор групповых программ, интим-коуч и разработчик авторских методик для здоровья женщин.</p>
+            <p>Родилась и живёт в Казани, имеет высшее образование в области психологии управления персоналом, воспитывает двоих детей.</p>
+            <p>В основе тренировок — женская анатомия, движение под музыку и внимание к ощущениям. Дарья объясняет, как устроено тело и зачем нужно каждое упражнение.</p>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section id="schedule" class="schedule section-space">
-      <div class="content-width">
-        <div class="section-heading"><h2>Расписание<br><span class="heading-italic">тренировок</span></h2><p>Казань, пр. Победы, 46<br>Усады, ул. Южная, 1</p></div>
-        <div id="widget-panel">
-          <p class="widget-caption">Демонстрационное расписание Sport Priority</p>
-          <p id="widget-status" class="note" role="status">Загружаем расписание…</p>
-          <div id="widget-mount" tabindex="0" role="region" aria-label="Расписание занятий с внутренней прокруткой" aria-busy="true"><div data-sportpriority-widget-id="c335c0015f1244f992b2e03455e38a95"></div></div>
-          <button id="widget-retry" class="button" hidden><span class="hug-surface">Попробовать ещё раз<span class="hug-fill" aria-hidden="true">Попробовать ещё раз</span></span></button>
-        </div>
+        <figure class="about-photo">
+          <img src="assets/daria-trainer.webp" alt="Дарья Задорина готовится к тренировке" width="960" height="1280" loading="lazy">
+        </figure>
+        <blockquote class="about-quote"><p>«Заботься о себе так, как ты заботишься о других».</p><cite>Дарья Задорина</cite></blockquote>
       </div>
     </section>
 
