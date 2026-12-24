@@ -122,17 +122,17 @@ if (window.anime) {
       })
     });
 
-    // Цветок вращается в обе стороны вслед за прокруткой.
-    document.querySelectorAll('.gateway-flower, .eroflex-art img').forEach(flower => {
-      animate(flower, {
+    // Акценты в онлайн- и очном блоках реагируют на прокрутку.
+    document.querySelectorAll('.catalog-heading img, .directions-accent').forEach(accent => {
+      animate(accent, {
         rotate: [-22, 18], scale: [0.84, 0.96], ease: 'linear',
-        autoplay: onScroll({ target: flower.parentElement, sync: 0.6 })
+        autoplay: onScroll({ target: accent.parentElement, sync: 0.6 })
       });
     });
 
     // Раскрытие изображений и текста срабатывает один раз при появлении в окне.
-    const photoFrames = '.about-photo, .program-photo, .practice-card figure, .gateway-fitness .gateway-media';
-    const revealTargets = '.section-heading, .about-main h2, .about-quote, .eroflex-feature-copy, #faq-title, .footer-main, .gateway, .course, .online-card, .practice-card, .price-group, .partner-list article, .faq details';
+    const photoFrames = '.about-photo, .program-photo, .practice-card figure';
+    const revealTargets = '.section-heading, .about-main h2, .about-quote, #faq-title, .footer-main, .catalog-heading, .course, .online-card, .practice-card, .price-group, .partner-list article, .faq details';
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -176,7 +176,7 @@ if (window.anime) {
         depthLayer.rotateX(0);
       }, listenerOptions);
 
-      document.querySelectorAll('.gateway-fitness, .online-card, .practice-card, .about-photo').forEach(card => {
+      document.querySelectorAll('.online-card, .practice-card, .about-photo').forEach(card => {
         const photo = card.querySelector('img');
         if (!photo) return;
         const zoom = createAnimatable(photo, { scale: { duration: 600, ease: 'outQuart' } });
