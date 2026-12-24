@@ -108,7 +108,7 @@ if (window.anime) {
       .add('.hero-script', {
         opacity: [0, 1], translateX: [-14, 0], duration: 750
       }, 280)
-      .add('.hero-message h1, .hero-message p, .hero-actions, .hero-credit', {
+      .add('.hero-message p, .hero-actions', {
         opacity: [0, 1], translateY: [9, 0], duration: 580, delay: stagger(90)
       }, 420);
     intro.play();
