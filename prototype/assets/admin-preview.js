@@ -47,13 +47,13 @@ function connectPreview() {
     const href = link.getAttribute('href');
     if (href.startsWith('#')) page.getElementById(href.slice(1))?.scrollIntoView();
   });
-  for (const field of editor.elements) update(field);
+  if (editor) for (const field of editor.elements) update(field);
 }
 
 preview.addEventListener('load', connectPreview);
 connectPreview();
-editor.addEventListener('input', event => update(event.target));
-editor.addEventListener('focusin', event => focusField(event.target));
+editor?.addEventListener('input', event => update(event.target));
+editor?.addEventListener('focusin', event => focusField(event.target));
 for (const mode of modes) {
   mode.addEventListener('click', () => {
     width = Number(mode.dataset.previewWidth);

@@ -1,8 +1,9 @@
-@font-face { font-family: GEOM; src: url('/assets/geom-regular.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
-@font-face { font-family: 'Open Sans'; src: url('/assets/font-2.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: GEOM; src: url('../assets/geom-regular.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Open Sans'; src: url('../assets/font-2.woff') format('woff'); font-weight: 400; font-display: swap; }
 :root { color-scheme: light; color: #3f3329; background: #e8e5da; font: 400 1rem/1.55 'Open Sans', sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; }
+[hidden] { display: none !important; }
 main { width: min(calc(100% - 32px), 1060px); margin: auto; padding: clamp(24px, 5vw, 56px) 0; }
 h1, h2, summary, .brand { font-family: GEOM, sans-serif; font-weight: 650; }
 h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; }
@@ -48,7 +49,12 @@ main:has(.editor-layout) { width: min(calc(100% - 32px), 1400px); }
 .preview-viewport { position: relative; overflow: hidden; height: clamp(360px, 65vh, 760px); background: #e8e5da; border-block: 1px solid #ccc6b7; }
 #site-preview { position: absolute; top: 0; left: 50%; border: 0; width: 100%; height: 100%; transform: translateX(-50%); transform-origin: top center; }
 .preview-link { display: inline-block; margin: 12px 16px; }
+.demo-nav button[aria-pressed="false"] { background: transparent; color: inherit; }
+.demo-back { justify-self: end; grid-area: 1 / 2 / 3; white-space: nowrap; }
 @media (max-width: 850px) {
   .editor-layout { grid-template-columns: minmax(0, 1fr); }
   .editor-preview { position: static; }
+}
+@media (max-width: 480px) {
+  .demo-back { grid-area: auto; grid-column: 1 / -1; justify-self: start; }
 }

@@ -37,8 +37,8 @@ const ordersDb = () => {
 };
 const admin = createAdmin({ db, ordersDb, password, origin, route });
 const publicRoot = await realpath(fileURLToPath(new URL('../prototype', import.meta.url)));
-const stylesheet = await readFile(new URL('admin.css', import.meta.url));
-const previewScript = await readFile(new URL('admin-preview.js', import.meta.url));
+const stylesheet = await readFile(new URL('../prototype/assets/admin.css', import.meta.url));
+const previewScript = await readFile(new URL('../prototype/assets/admin-preview.js', import.meta.url));
 const html = (content, headers) => new Response(content, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...headers } });
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2' };
 
@@ -63,7 +63,7 @@ async function serve(request, url, client) {
     const template = await readFile(resolve(publicRoot, 'checkout.html'), 'utf8');
     return html(template.replace('name="checkout-api" content=""', 'name="checkout-api" content="/api/checkout"'), { 'Cache-Control': 'no-cache' });
   }
-  if (!/^\/(?:assets\/[a-z0-9./_-]+|styles\.css|app\.js|checkout\.js)$/i.test(path)) return new Response(null, { status: 404 });
+  if (!/^\/(?:assets\/[a-z0-9./_-]+|styles\.css|app\.js|checkout\.js|admin-demo\.html)$/i.test(path)) return new Response(null, { status: 404 });
   const type = mime[extname(path)];
   if (!type) return new Response(null, { status: 404 });
   try {

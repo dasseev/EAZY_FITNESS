@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Демо админки · EAZY FITNESS</title>
+  <link rel="stylesheet" href="assets/admin.css">
+  <script defer src="assets/admin-preview.js"></script>
+  <script defer src="assets/admin-demo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">EAZY FITNESS</p>
+      <h1>Управление сайтом</h1>
+      <a class="demo-back" href="index.html#contacts">К сайту</a>
+    </header>
+    <p>Демо. Изменения сохраняются только в этом браузере.</p>
+    <nav class="demo-nav" aria-label="Разделы демо">
+      <button type="button" data-demo-section="prices" aria-controls="prices" aria-pressed="true">Цены</button>
+      <button type="button" data-demo-section="texts" aria-controls="texts" aria-pressed="false">Тексты</button>
+      <button type="button" data-demo-section="promos" aria-controls="promos" aria-pressed="false">Промокоды</button>
+      <button type="button" data-demo-section="orders" aria-controls="orders" aria-pressed="false">Заказы</button>
+    </nav>
+    <div class="editor-layout">
+      <div>
+        <form id="site-editor" novalidate>
+          <section id="prices" data-demo-panel><h2>Цены</h2><p>Цены указываются в рублях.</p><div id="demo-price-fields"></div></section>
+          <section id="texts" data-demo-panel hidden><h2>Тексты</h2><p>Выбери блок и отредактируй его тексты.</p><div id="demo-text-fields"></div></section>
+          <div class="actions"><button type="submit" class="secondary" name="action" value="draft">Сохранить черновик</button><button type="submit" name="action" value="publish">Опубликовать в демо</button></div>
+          <p id="demo-editor-status" role="status"></p>
+        </form>
+        <section id="promos" data-demo-panel hidden>
+          <h2>Промокоды</h2>
+          <div id="demo-promos"></div><p id="demo-promo-status" role="status"></p>
+          <template id="demo-promo-template"><form class="card promo"><h3></h3><div class="fields">
+            <label>Промокод<input name="code" maxlength="48" required></label>
+            <label>Скидка, %<input type="number" name="percent" min="1" max="99" required></label>
+            <label>Для кого действует<select name="scope"><option value="">Все онлайн-курсы</option></select></label>
+            <label>Действует до включительно<input name="ends_on" type="date"></label>
+          </div><label class="check"><input type="checkbox" name="active"> Активен</label><button type="submit"></button></form></template>
+        </section>
+        <section id="orders" data-demo-panel hidden>
+          <h2>Заказы</h2>
+          <div class="table"><table><caption>Демонстрационный заказ</caption><thead><tr><th scope="col">Курс</th><th scope="col">Сумма</th><th scope="col">Email</th><th scope="col">Оплата</th><th scope="col">Письмо</th></tr></thead><tbody><tr><td>EROFLEX 1.0 · 12 мес.<small>Демо</small></td><td>5 990 ₽</td><td>buyer@example.test</td><td>Оплачен</td><td>Отправлено</td></tr></tbody></table></div>
+        </section>
+      </div>
+      <aside class="editor-preview" aria-labelledby="preview-heading">
+        <div class="preview-bar"><h3 id="preview-heading">Предпросмотр сайта</h3><div role="group" aria-label="Размер экрана">
+          <button type="button" class="secondary" data-preview-width="1280" aria-pressed="true">Компьютер</button>
+          <button type="button" class="secondary" data-preview-width="390" aria-pressed="false">Телефон</button>
+        </div></div>
+        <div class="preview-viewport"><iframe id="site-preview" title="Предпросмотр сайта" src="index.html#online-course" sandbox="allow-same-origin"></iframe></div>
+        <button type="button" class="preview-link secondary" id="demo-published" aria-pressed="false">Показать опубликованное демо</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
