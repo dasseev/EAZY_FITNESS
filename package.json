@@ -1,4 +1,7 @@
 {
+	"scripts": {
+		"admin": "node server/site.mjs"
+	},
 	"dependencies": {
 		"animejs": "^5.1.0"
 	}

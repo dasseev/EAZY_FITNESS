@@ -6,6 +6,8 @@
 *.key
 secrets/
 credentials/
+.site-data/
+.site-tools/
 
 # Local tools and generated files
 node_modules/

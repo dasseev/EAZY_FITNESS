@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="checkout-api" content="">
+  <title>Оплата курса — Дарья Задорина</title>
+  <link rel="stylesheet" href="styles.css?v=20261225-24">
+  <script type="module" src="checkout.js?v=9"></script>
+</head>
+<body>
+  <main class="checkout content-width">
+    <a href="index.html#online-course">← К онлайн-курсам</a>
+    <h1>Оплата курса</h1>
+    <nav id="checkout-picker" class="checkout-picker" aria-label="Выбор курса для оплаты">
+      <a href="checkout.html?course=eroflex-1-0">EROFLEX 1.0</a>
+      <a href="checkout.html?course=eroflex-2-0">EROFLEX 2.0</a>
+      <a href="checkout.html?course=full">FULL BODY</a>
+      <a href="checkout.html?course=mobility">Мобилити</a>
+      <a href="checkout.html?course=back">Здоровая спина</a>
+    </nav>
+    <h2 id="checkout-course" hidden></h2>
+    <form id="checkout-form" hidden>
+      <label for="checkout-months">Срок доступа</label>
+      <select name="months" id="checkout-months"></select>
+      <div id="checkout-promo" class="checkout-field" hidden>
+        <label for="checkout-promo-code">Промокод</label>
+        <div class="checkout-promo-row">
+          <input name="promo" id="checkout-promo-code" maxlength="48" autocomplete="off">
+          <button type="button" id="checkout-apply">Применить</button>
+        </div>
+      </div>
+      <div id="checkout-email" class="checkout-field" hidden>
+        <label for="checkout-email-value">Email для чека</label>
+        <input name="email" id="checkout-email-value" type="email" autocomplete="email" maxlength="254">
+      </div>
+      <p>К оплате <output id="checkout-total" aria-live="polite"></output></p>
+      <button type="submit" class="checkout-pay" id="checkout-pay">Перейти к оплате</button>
+      <p id="checkout-preview" hidden></p>
+    </form>
+    <p id="checkout-message" role="status"></p>
+    <div id="checkout-widget"></div>
+    <button type="button" id="checkout-check" hidden>Проверить оплату</button>
+    <a id="checkout-contact" href="https://t.me/ontheeazy_fitness" hidden>Написать Дарье в Telegram</a>
+  </main>
+</body>
+</html>
