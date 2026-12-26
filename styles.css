@@ -345,6 +345,9 @@ img { display: block; max-width: 100%; }
 .footer-details .footer-link { display: inline-flex; align-items: stretch; justify-content: center; min-height: 46px; width: fit-content; margin-bottom: 8px; overflow-wrap: anywhere; text-align: center; }
 .footer-details a[href^="tel:"] { white-space: nowrap; }
 .footer-details address { margin-bottom: 12px; font-style: normal; }
+.footer-demo { display: flex; justify-content: flex-end; margin-top: 16px; }
+.footer-demo a { padding: 10px 0; font-size: 14px; text-decoration: none; }
+.footer-demo a:hover { text-decoration: underline; }
 
 @media (max-width: 1200px) {
   .header-inner { gap: 16px; }
