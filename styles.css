@@ -221,7 +221,7 @@ img { display: block; max-width: 100%; }
 .hero-actions .button, .about-text .button { min-height: 60px; font-size: clamp(18px, 1.4vw, 20px); --hug-padding: 14px clamp(22px, 3vw, 34px); }
 
 .about-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px 7%; align-items: start; }
-.about-main h2 { font-size: clamp(46px, 7vw, 112px); margin-bottom: 48px; }
+.about-main h2 { font-size: clamp(46px, 7vw, 112px); line-height: 1.08; margin-bottom: 48px; }
 .about-text { max-width: 515px; }
 .about-text .lead { font: 700 clamp(23px, 3vw, 36px)/1.2 var(--font-display); margin-bottom: 16px; }
 .about-text p + p { margin-top: 16px; }
@@ -291,7 +291,6 @@ img { display: block; max-width: 100%; }
 .practice-card-choreography img { object-position: 80% center; }
 .practice-card > div { min-width: 0; align-self: center; padding: clamp(18px, 2.5vw, 38px); }
 .practice-card p { margin-top: 12px; }
-.practice-card-mobility p, .practice-card-dance p, .practice-card-choreography p { font-size: max(19px, 1em); font-weight: 700; }
 
 .prices { background: var(--eazy-lime); --wave-from: var(--eazy-pink); }
 .price-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
