@@ -25,6 +25,8 @@ summary { cursor: pointer; font-size: 1.17rem; }
 .fields { display: grid; gap: 12px; margin-top: 12px; }
 .promo .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .promo h2 { margin-top: 0; }
+.course-rate { border: 1px solid #ccc6b7; border-radius: 9px; margin: 0; min-width: 0; }
+.course-rate legend { padding-inline: 5px; }
 label { display: grid; gap: 5px; min-width: 0; }
 input, textarea, select { font: inherit; color: inherit; border-radius: 9px; border: 1px solid #a89f93; padding: 9px 12px; background: #fffdf8; width: 100%; min-width: 0; }
 textarea { resize: vertical; }

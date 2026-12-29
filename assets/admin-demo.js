@@ -5,10 +5,13 @@ const demoEditor = document.getElementById('site-editor');
 const demoPublished = document.getElementById('demo-published');
 const editorStatus = document.getElementById('demo-editor-status');
 const promoStatus = document.getElementById('demo-promo-status');
+const courseStatus = document.getElementById('demo-course-status');
 const stateKey = 'eazy-admin-demo-v1';
+const coursePeriods = { 1: '1 месяц', 3: '3 месяца', 12: '12 месяцев' };
 let activeSection = 'prices';
 let showPublished = false;
-const saved = { draft: {}, published: {}, promos: [{ code: 'DEMO10', percent: '10', scope: '', ends_on: '', active: true }] };
+let siteSource;
+const saved = { draft: {}, published: {}, courses: [], hiddenCourses: [], promos: [{ code: 'DEMO10', percent: '10', scope: '', ends_on: '', active: true }] };
 try {
   const previous = JSON.parse(localStorage.getItem(stateKey) || 'null');
   if (previous?.draft && previous.published && Array.isArray(previous.promos)) Object.assign(saved, previous);
@@ -79,6 +82,120 @@ function updateDemoView() {
   }
 }
 
+function updateDemoCatalog(site) {
+  for (const added of site.querySelectorAll('[data-demo-course]')) added.remove();
+  for (const item of site.querySelectorAll('#online-course article[id]')) {
+    item.hidden = saved.hiddenCourses.includes(item.id);
+  }
+  const template = document.getElementById('demo-course-card');
+  for (const course of saved.courses) {
+    const inEroflex = course.group === 'eroflex';
+    const target = site.querySelector(inEroflex ? '#eroflex-courses' : '.online-programs');
+    if (!target) continue;
+    const article = site.importNode(template.content.firstElementChild, true);
+    article.id = course.id;
+    article.dataset.demoCourse = '';
+    article.hidden = course.hidden;
+    article.className = inEroflex ? 'course course-two' : 'online-card';
+    article.firstElementChild.className = inEroflex ? 'course-description' : 'online-card-copy';
+    article.querySelector('h3').textContent = course.name;
+    const subtitle = article.querySelector('.program-benefit');
+    subtitle.textContent = course.subtitle;
+    subtitle.hidden = !course.subtitle;
+    article.querySelector('.demo-course-description').textContent = course.description;
+    const tariffs = article.querySelector('dl');
+    for (const [term, price] of Object.entries(course.rates)) {
+      const row = site.createElement('div');
+      const label = site.createElement('dt');
+      const amount = site.createElement('dd');
+      label.textContent = coursePeriods[term];
+      amount.dataset.sitePrice = `${course.id}.${term}`;
+      amount.textContent = `${rubles.format(price)} ₽`;
+      row.append(label, amount);
+      tariffs.append(row);
+    }
+    const link = article.querySelector('a');
+    link.href = `checkout.html?course=${encodeURIComponent(course.id)}`;
+    link.setAttribute('aria-label', `Купить курс «${course.name}»`);
+    target.append(article);
+  }
+}
+
+function previewSite() {
+  const loaded = demoFrame.contentDocument;
+  return loaded?.getElementById('online-course') ? loaded : null;
+}
+
+function renderCourses() {
+  const container = document.getElementById('demo-courses');
+  const template = document.getElementById('demo-course-template');
+  container.replaceChildren();
+
+  function refresh(message) {
+    courseStatus.textContent = saveDemo() ? message : 'Каталог обновлён до перезагрузки страницы.';
+    refreshDemoCatalog();
+    renderCourses();
+  }
+
+  for (const [index, course] of [{}, ...saved.courses].entries()) {
+    const details = template.content.firstElementChild.cloneNode(true);
+    const form = details.querySelector('form');
+    details.querySelector('summary').textContent = index ? course.name + (course.hidden ? ' · скрыт' : '') : 'Добавить курс';
+    form.querySelector('button').textContent = index ? 'Сохранить курс' : 'Добавить курс';
+    for (const name of ['group', 'name', 'subtitle', 'description']) {
+      if (course[name]) form.elements[name].value = course[name];
+    }
+    for (const [term, price] of Object.entries(course.rates ?? {})) form.elements[`price-${term}`].value = price;
+    form.elements.visible.checked = !course.hidden;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name').trim();
+      const description = data.get('description').trim();
+      const rates = Object.fromEntries(Object.keys(coursePeriods).flatMap(term => {
+        const price = data.get(`price-${term}`);
+        return price ? [[term, Number(price)]] : [];
+      }));
+      if (!name || !description || !Object.keys(rates).length) {
+        courseStatus.textContent = 'Заполни название, описание и цену хотя бы для одного срока.';
+        return;
+      }
+      const entry = {
+        id: course.id ?? `course-${crypto.randomUUID()}`, group: data.get('group'), name, description,
+        subtitle: data.get('subtitle').trim(), rates, hidden: !data.has('visible'),
+      };
+      if (index) saved.courses[index - 1] = entry;
+      else saved.courses.push(entry);
+      refresh('Курс сохранён в демо.');
+    });
+    container.append(details);
+  }
+  const site = previewSite() ?? siteSource;
+  for (const item of site?.querySelectorAll('#online-course article[id]:not([data-demo-course])') ?? []) {
+    const name = item.querySelector('h3').textContent.trim();
+    const hidden = saved.hiddenCourses.includes(item.id);
+    const fields = card(container, name + (hidden ? ' · скрыт' : ''), false);
+    const help = document.createElement('p');
+    help.textContent = 'Название и описание можно изменить во вкладке «Тексты», стоимость — во вкладке «Цены».';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = hidden ? 'Вернуть в каталог' : 'Убрать из каталога';
+    toggle.addEventListener('click', () => {
+      if (hidden) saved.hiddenCourses = saved.hiddenCourses.filter(id => id !== item.id);
+      else saved.hiddenCourses.push(item.id);
+      refresh('Каталог демо обновлён.');
+    });
+    fields.append(help, toggle);
+  }
+}
+
+function refreshDemoCatalog() {
+  const site = previewSite() ?? siteSource;
+  if (!site) return;
+  updateDemoCatalog(site);
+  renderPromos(site);
+}
+
 function renderPromos(site) {
   const container = document.getElementById('demo-promos');
   const template = document.getElementById('demo-promo-template');
@@ -115,9 +232,9 @@ function renderPromos(site) {
   });
 }
 
-function populateDemo() {
-  const site = demoFrame.contentDocument;
-  if (!site || site.URL === 'about:blank') return;
+function populateDemo(site) {
+  if (!site?.getElementById('online-course')) return;
+  siteSource ??= site;
   const priceContainer = document.getElementById('demo-price-fields');
   const textContainer = document.getElementById('demo-text-fields');
   if (priceContainer.childElementCount) return;
@@ -141,8 +258,30 @@ function populateDemo() {
     if (!textCards.has(group)) textCards.set(group, card(textContainer, title, false));
     field(textCards.get(group), name, text.textContent.trim(), `Текст в блоке «${title}»`, false);
   }
-  renderPromos(site);
+}
+
+function connectDemo() {
+  const site = previewSite() ?? siteSource;
+  if (!site) return;
+  populateDemo(site);
   updateDemoView();
+  refreshDemoCatalog();
+  renderCourses();
+}
+
+async function loadDemoSource() {
+  try {
+    const response = await fetch(new URL('index.html', location.href), { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Demo catalog unavailable');
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (!doc.getElementById('online-course')) throw new Error('Demo catalog missing');
+    if (!siteSource) {
+      siteSource = doc;
+      connectDemo();
+    }
+  } catch {
+    if (!siteSource) courseStatus.textContent = 'Не удалось загрузить существующие курсы. Попробуй обновить страницу.';
+  }
 }
 
 demoEditor.addEventListener('submit', event => {
@@ -172,8 +311,10 @@ demoPublished.addEventListener('click', () => {
   showPublished = !showPublished;
   updateDemoView();
 });
-demoFrame.addEventListener('load', populateDemo);
-populateDemo();
+demoFrame.addEventListener('load', connectDemo);
+renderCourses();
+connectDemo();
+if (!siteSource) loadDemoSource();
 for (const button of buttons) {
   button.addEventListener('click', () => {
     const selected = button.dataset.demoSection;
@@ -181,7 +322,7 @@ for (const button of buttons) {
     demoEditor.hidden = selected !== 'prices' && selected !== 'texts';
     for (const panel of panels) panel.hidden = panel.id !== selected;
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-    const target = { texts: 'home', prices: 'online-course' }[selected];
+    const target = { courses: 'online-course', texts: 'home', prices: 'online-course' }[selected];
     if (target) {
       const anchor = demoFrame.contentDocument?.getElementById(target);
       if (anchor) demoFrame.contentWindow.scrollTo({ top: anchor.offsetTop, behavior: 'instant' });
