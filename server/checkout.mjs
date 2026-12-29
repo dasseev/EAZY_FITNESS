@@ -1,5 +1,5 @@
 import { attachPayment, courseDelivery, deliverCourse, findCourseOrder, orderStorage, recordPaymentStatus, saveCourseOrder } from './course-delivery.mjs';
-import { activePromos, siteCourses } from './site-data.mjs';
+import { activePromos, courseAccessLinks, siteCourses } from './site-data.mjs';
 
 const API = 'https://api.yookassa.ru/v3/payments';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -45,7 +45,7 @@ export default async function checkout(request, db, previewMode = false) {
   let delivery;
   let orders;
   try {
-    delivery = config && courseDelivery(process.env, courses);
+    delivery = config && courseDelivery(process.env, courses, courseAccessLinks(db));
     orders = delivery || (config && db ? orderStorage(process.env) : null);
   } catch {
     return json({ error: 'Настройки выдачи доступа пока недоступны.' }, 503);

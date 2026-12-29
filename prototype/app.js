@@ -1,32 +1,6 @@
 'use strict';
 
-const menuToggle = document.getElementById('menu-toggle');
-const mainNav = document.getElementById('main-nav');
-document.documentElement.classList.add('js-ready');
-
-function closeMenu() {
-  mainNav.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}
-
-menuToggle.addEventListener('click', () => {
-  const open = mainNav.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-
-mainNav.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
-    closeMenu();
-    menuToggle.focus();
-  }
-});
-
-const desktopNavigation = window.matchMedia('(min-width: 901px)');
-desktopNavigation.addEventListener('change', closeMenu);
+const { menuToggle, mainNav } = bindSiteNavigation(document);
 
 // Короткое касание сохраняет заполнение до завершения перехода цвета.
 document.querySelectorAll('.button, .text-link, .gateway-link, .footer-link').forEach(control => {

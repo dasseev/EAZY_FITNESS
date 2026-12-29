@@ -40,6 +40,7 @@ function connectPreview() {
   const loaded = preview.contentDocument;
   if (!loaded || loaded.URL === 'about:blank' || loaded === page) return;
   page = loaded;
+  bindSiteNavigation(page);
   page.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link) return;

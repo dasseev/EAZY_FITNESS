@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
   <title>Демо админки · EAZY FITNESS</title>
-  <link rel="stylesheet" href="assets/admin.css">
-  <script defer src="assets/admin-preview.js"></script>
-  <script defer src="assets/admin-demo.js"></script>
+  <link rel="stylesheet" href="assets/admin.css?v=20261229-1">
+  <script defer src="assets/navigation.js"></script>
+  <script defer src="assets/admin-preview.js?v=20261229-1"></script>
+  <script defer src="assets/admin-demo.js?v=20261229-2"></script>
 </head>
 <body>
   <main>
@@ -19,6 +20,7 @@
     </header>
     <p>Демо. Изменения сохраняются только в этом браузере.</p>
     <nav class="demo-nav" aria-label="Разделы демо">
+      <button type="button" data-demo-section="courses" aria-controls="courses" aria-pressed="false">Курсы</button>
       <button type="button" data-demo-section="prices" aria-controls="prices" aria-pressed="true">Цены</button>
       <button type="button" data-demo-section="texts" aria-controls="texts" aria-pressed="false">Тексты</button>
       <button type="button" data-demo-section="promos" aria-controls="promos" aria-pressed="false">Промокоды</button>
@@ -26,6 +28,31 @@
     </nav>
     <div class="editor-layout">
       <div>
+        <section id="courses" data-demo-panel hidden>
+          <h2>Курсы</h2>
+          <p>Добавляй и скрывай курсы в демо-каталоге. Правки сразу видны в предпросмотре.</p>
+          <div id="demo-courses"></div>
+          <p id="demo-course-status" role="status"></p>
+          <template id="demo-course-template">
+            <details class="card"><summary></summary><form>
+              <div class="fields">
+                <label>Направление<select name="group"><option value="eroflex">EROFLEX</option><option value="fitness">EAZY FITNESS</option></select></label>
+                <label>Название<input name="name" maxlength="120" required></label>
+                <label>Короткая подпись<input name="subtitle" maxlength="160"></label>
+                <label>Описание<textarea name="description" rows="4" maxlength="2000" required></textarea></label>
+                <p>Заполни цены только для нужных сроков.</p>
+                <label>1 месяц, ₽<input type="number" name="price-1" min="1" max="1000000" step="0.01"></label>
+                <label>3 месяца, ₽<input type="number" name="price-3" min="1" max="1000000" step="0.01"></label>
+                <label>12 месяцев, ₽<input type="number" name="price-12" min="1" max="1000000" step="0.01"></label>
+              </div>
+              <label class="check"><input type="checkbox" name="visible"> Показывать в демо-каталоге</label>
+              <button type="submit"></button>
+            </form></details>
+          </template>
+          <template id="demo-course-card">
+            <article><div><h3></h3><p class="program-benefit"></p><p class="demo-course-description"></p><dl class="online-tariffs"></dl><a class="button"><span class="hug-surface">Купить курс<span class="hug-fill" aria-hidden="true">Купить курс</span></span></a></div></article>
+          </template>
+        </section>
         <form id="site-editor" novalidate>
           <section id="prices" data-demo-panel><h2>Цены</h2><p>Цены указываются в рублях.</p><div id="demo-price-fields"></div></section>
           <section id="texts" data-demo-panel hidden><h2>Тексты</h2><p>Выбери блок и отредактируй его тексты.</p><div id="demo-text-fields"></div></section>

@@ -3,13 +3,13 @@ import { isAbsolute } from 'node:path';
 
 let database;
 
-export function courseDelivery(env, courses) {
+export function courseDelivery(env, courses, catalogLinks = {}) {
   if (env.COURSE_DELIVERY_ENABLED !== 'true') return null;
   const { COURSE_ORDERS_DB, COURSE_ACCESS_LINKS, COURSE_EMAIL_FROM, RESEND_API_KEY } = env;
   if (!COURSE_ORDERS_DB || !isAbsolute(COURSE_ORDERS_DB) || !COURSE_EMAIL_FROM || !RESEND_API_KEY) {
     throw new Error('Course delivery is not configured');
   }
-  const links = JSON.parse(COURSE_ACCESS_LINKS || '{}');
+  const links = { ...JSON.parse(COURSE_ACCESS_LINKS || '{}'), ...catalogLinks };
   for (const [course, [, rates]] of Object.entries(courses)) {
     for (const months of Object.keys(rates)) {
       const url = new URL(links[course]?.[months]);

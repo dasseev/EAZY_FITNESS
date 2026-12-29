@@ -1,6 +1,6 @@
 /* Hallmark v2 · custom editorial · approved EAZY FITNESS concept · signature: layered ring portrait · motion: scroll-driven choreography */
 /* Critique: the hero prioritizes a real trainer portrait, oversized type and an unobstructed booking action. */
-@import url("assets/fonts.css?v=20261220-8");
+@import url("assets/fonts.css?v=20261229-1");
 
 :root {
   --brown: #3F3329;
@@ -19,7 +19,7 @@
   --focus: var(--brown);
   --font-display: "GEOM", "Noto Sans", sans-serif;
   --font-body: "Open Sans", sans-serif;
-  --font-script: "Sloop Script Pro", cursive;
+  --font-script: "Alistair Signature", cursive;
   --content-width: 1440px;
   --gutter: clamp(24px, 5vw, 80px);
   --header-height: 80px;
@@ -44,7 +44,7 @@ img { display: block; max-width: 100%; }
 .content-width { width: min(calc(100% - 2 * var(--gutter)), var(--content-width)); margin-inline: auto; }
 .section-space { padding-block: clamp(72px, 9vw, 144px); }
 .lead { font-size: clamp(18px, 2vw, 25px); line-height: 1.45; }
-.script-accent { font: 500 clamp(44px, 5.6vw, 82px)/1.12 var(--font-script); }
+.script-accent { font: 500 clamp(44px, 5.6vw, 82px)/1.2 var(--font-script); }
 .heading-italic { font-weight: 500; font-style: italic; }
 .section-heading { display: grid; gap: 18px; margin-bottom: clamp(32px, 5vw, 64px); }
 .section-heading > p { font: 500 clamp(19px, 1.85vw, 27px)/1.35 var(--font-display); max-width: 48ch; }
@@ -209,7 +209,7 @@ img { display: block; max-width: 100%; }
 .hero-wordmark { width: 100%; font: 750 clamp(66px, 8.6vw, 144px)/.87 var(--font-display); letter-spacing: -.008em; }
 .hero-wordmark span { display: block; }
 .hero-wordmark span + span { margin-top: .06em; }
-.hero-script { font: 500 clamp(52px, 6.5vw, 98px)/1.05 var(--font-script); margin-top: 14px; max-width: 100%; }
+.hero-script { font: 500 clamp(52px, 6.5vw, 98px)/1.2 var(--font-script); margin-top: 14px; max-width: 100%; }
 .hero-art { min-width: 0; width: 100%; align-self: center; }
 .hero-art-frame { overflow: clip; aspect-ratio: 1; perspective: 1000px; }
 .hero-art-depth { width: 100%; height: 100%; transform-style: preserve-3d; }
@@ -222,13 +222,14 @@ img { display: block; max-width: 100%; }
 
 .about-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px 7%; align-items: start; }
 .about-main h2 { font-size: clamp(46px, 7vw, 112px); line-height: 1.08; margin-bottom: 48px; }
-.about-text { max-width: 515px; }
+.about-text { max-width: 565px; }
 .about-text .lead { font: 700 clamp(23px, 3vw, 36px)/1.2 var(--font-display); margin-bottom: 16px; }
-.about-text p + p { margin-top: 16px; }
+.about-text p + p { margin-top: 14px; }
 .about-photo { position: relative; overflow: clip; aspect-ratio: 4/4.5; border-radius: 48% 4px 4px 4px / 28% 4px 4px 4px; background: var(--ero-olive); }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
 .about-quote { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; padding: 32px 0 0; border-top: 1px solid var(--line); }
-.about-quote p { font: 500 clamp(43px, 5.5vw, 82px)/1.16 var(--font-script); }
+.about-quote p { font: 500 clamp(43px, 5.5vw, 82px)/1.2 var(--font-script); }
+:is(.hero-script, .about-quote p, .script-accent) { text-wrap: balance; overflow-wrap: anywhere; }
 .about-quote cite { font-style: normal; font-size: 17px; }
 
 .about-text .button { margin-top: 24px; }

@@ -1,8 +1,8 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { escapeHtml as html, getEdits, priceFields, saveEdits, siteCourses, textFields } from './site-data.mjs';
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { courseGroups, coursePeriods, escapeHtml as html, getEdits, priceFields, saveEdits, siteCourses, textFields } from './site-data.mjs';
 
 const sections = { home: 'Первый экран', approach: 'О Дарье', 'online-course': 'Онлайн-курсы', directions: 'Очные тренировки', schedule: 'Расписание', prices: 'Условия абонементов', faq: 'Частые вопросы', partners: 'Партнёры', contacts: 'Подвал' };
-const tabs = { prices: 'Цены', texts: 'Тексты', promos: 'Промокоды', orders: 'Заказы' };
+const tabs = { courses: 'Курсы', prices: 'Цены', texts: 'Тексты', promos: 'Промокоды', orders: 'Заказы' };
 const offline = ['EAZY FITNESS · Пробное', 'EAZY FITNESS · 4 занятия', 'EAZY FITNESS · 8 занятий', 'EAZY FITNESS · 12 занятий', 'EAZY FITNESS · Безлимит', 'EROFLEX · Пробное', 'EROFLEX · 4 занятия', 'EROFLEX · 8 занятий', 'EROFLEX · Комбо'];
 const ttl = 8 * 3600 * 1000;
 const hash = value => createHash('sha256').update(value).digest();
@@ -29,9 +29,14 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
   const redirect = (location, extra = {}) => new Response(null, { status: 303, headers: { ...headers, Location: location, ...extra } });
   const login = (message = '', status = 200) => page('Вход', `<section class="login"><p class="brand">EAZY FITNESS</p><h1>Вход для Дарьи</h1><form method="post" action="${route}/login"><label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label><button>Войти</button></form>${message ? `<p role="status">${html(message)}</p>` : ''}</section>`, status);
 
+  function withPreview(content, anchor) {
+    return `<div class="editor-layout">${content}
+      <aside class="editor-preview" aria-labelledby="preview-heading"><div class="preview-bar"><h3 id="preview-heading">Предпросмотр сайта</h3><div role="group" aria-label="Размер экрана"><button type="button" class="secondary" data-preview-width="1280" aria-pressed="true">Компьютер</button><button type="button" class="secondary" data-preview-width="390" aria-pressed="false">Телефон</button></div></div><div class="preview-viewport"><iframe id="site-preview" title="Предпросмотр сайта" src="/?draft=1&amp;embed=1#${anchor}" sandbox="allow-same-origin"></iframe></div><a class="preview-link" href="/?draft=1#${anchor}" target="_blank" rel="noopener">Открыть предпросмотр</a></aside></div><script defer src="/assets/navigation.js"></script><script defer src="${route}/preview.js?v=20261229-1"></script>`;
+  }
+
   function editor(kind) {
     const { draft, published, revision } = getEdits(db, kind);
-    const courses = siteCourses(db);
+    const courses = siteCourses(db, { includeHidden: true });
     const defaults = kind === 'prices' ? priceFields : textFields;
     const groups = Object.create(null);
     for (const [id, fallback] of Object.entries(defaults)) {
@@ -44,11 +49,11 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
       (groups[group] ??= []).push(field);
     }
     const hasDraft = Object.keys(defaults).some(id => (draft[id] ?? defaults[id]) !== (published[id] ?? defaults[id]));
-    return `<p>${kind === 'prices' ? 'Цены указываются в рублях.' : 'Выбери блок и отредактируй его тексты.'} ${hasDraft ? 'Есть неопубликованные изменения.' : ''}</p>
-      <div class="editor-layout"><form id="site-editor" method="post" action="${route}?tab=${kind}"><input type="hidden" name="revision" value="${revision}">
+    const form = `<form id="site-editor" method="post" action="${route}?tab=${kind}"><input type="hidden" name="revision" value="${revision}">
       ${Object.entries(groups).map(([group, fields]) => `<details class="card" ${kind === 'prices' ? 'open' : ''}><summary>${html(group)}</summary><div class="fields">${fields.join('')}</div></details>`).join('')}
-      <div class="actions"><button class="secondary" name="action" value="draft">Сохранить черновик</button><button name="action" value="publish">Опубликовать</button></div></form>
-      <aside class="editor-preview" aria-labelledby="preview-heading"><div class="preview-bar"><h3 id="preview-heading">Предпросмотр сайта</h3><div role="group" aria-label="Размер экрана"><button type="button" class="secondary" data-preview-width="1280" aria-pressed="true">Компьютер</button><button type="button" class="secondary" data-preview-width="390" aria-pressed="false">Телефон</button></div></div><div class="preview-viewport"><iframe id="site-preview" title="Предпросмотр сайта" src="/?draft=1&amp;embed=1#${kind === 'prices' ? 'online-course' : 'home'}" sandbox="allow-same-origin"></iframe></div><a class="preview-link" href="/?draft=1" target="_blank" rel="noopener">Открыть сохранённый черновик</a></aside></div><script defer src="${route}/preview.js"></script>`;
+      <div class="actions"><button class="secondary" name="action" value="draft">Сохранить черновик</button><button name="action" value="publish">Опубликовать</button></div></form>`;
+    return `<p>${kind === 'prices' ? 'Цены указываются в рублях.' : 'Выбери блок и отредактируй его тексты.'} ${hasDraft ? 'Есть неопубликованные изменения.' : ''}</p>` +
+      withPreview(form, kind === 'prices' ? 'online-course' : 'home');
   }
 
   function storeEditor(kind, values) {
@@ -65,8 +70,75 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
     return saveEdits(db, kind, revision, edits, action);
   }
 
+  function courseEditor() {
+    const { published, revision } = getEdits(db, 'catalog');
+    const courses = siteCourses(db, { includeHidden: true });
+    const formStart = id => `<form method="post" action="${route}?tab=courses"><input type="hidden" name="id" value="${html(id)}"><input type="hidden" name="revision" value="${revision}">`;
+    function courseForm(id, course) {
+      const groupOptions = Object.entries(courseGroups).map(([value, name]) =>
+        `<option value="${value}"${value === course.group ? ' selected' : ''}>${name}</option>`).join('');
+      const rates = Object.entries(coursePeriods).map(([term, label]) => `<fieldset class="fields course-rate"><legend>${label}</legend>
+        <label>Цена, ₽<input type="number" name="price-${term}" min="1" max="1000000" step="0.01" value="${course.rates?.[term] ? course.rates[term] / 100 : ''}"></label>
+        <label>Ссылка для покупателя<input type="url" name="link-${term}" maxlength="2048" value="${html(course.links?.[term] ?? '')}"></label></fieldset>`).join('');
+      const summary = id ? `${html(course.name)}${course.hidden ? ' · скрыт' : ''}` : 'Добавить курс';
+      return `<details class="card"><summary>${summary}</summary>${formStart(id)}
+        <div class="fields"><label>Направление<select name="group">${groupOptions}</select></label>
+        <label>Название<input name="name" maxlength="120" value="${html(course.name ?? '')}" required></label>
+        <label>Короткая подпись<input name="subtitle" maxlength="160" value="${html(course.subtitle ?? '')}"></label>
+        <label>Описание<textarea name="description" rows="4" maxlength="2000" required>${html(course.description ?? '')}</textarea></label>
+        <p>Заполни цены только для нужных сроков. Для публикации у каждого тарифа должна быть ссылка, которую получит покупатель.</p>
+        ${rates}</div><label class="check"><input type="checkbox" name="visible" ${course.hidden === false ? 'checked' : ''}> Показывать на сайте</label>
+        <button>${id ? 'Сохранить курс' : 'Добавить курс'}</button></form></details>`;
+    }
+    const cards = Object.entries(courses).map(([id, [name]]) => {
+      const course = published[id];
+      if (course?.rates) return courseForm(id, course);
+      return `<details class="card"><summary>${html(name)}${course?.hidden ? ' · скрыт' : ''}</summary>
+        <p>Описание и название можно изменить в разделе «<a href="${route}?tab=texts">Тексты</a>», стоимость — в разделе «<a href="${route}?tab=prices">Цены</a>».</p>
+        ${formStart(id)}<button name="action" value="${course?.hidden ? 'restore' : 'hide'}">${course?.hidden ? 'Вернуть в каталог' : 'Убрать из каталога'}</button></form></details>`;
+    });
+    return withPreview(`<div><p>Скрытый курс исчезает из каталога и становится недоступен для новых покупок. Его можно вернуть в любой момент.</p>${courseForm('', {})}${cards.join('')}</div>`, 'online-course');
+  }
+
+  function storeCourse(values) {
+    const { published } = getEdits(db, 'catalog');
+    const revision = Number(values.get('revision'));
+    const id = values.get('id');
+    if (!Number.isSafeInteger(revision) || id === null) return false;
+    if (id && !Object.hasOwn(siteCourses(db, { includeHidden: true }), id)) return false;
+    if (id && !published[id]?.rates) {
+      const action = values.get('action');
+      if (!['hide', 'restore'].includes(action)) return false;
+      return saveEdits(db, 'catalog', revision, { ...published, [id]: { hidden: action === 'hide' } }, 'publish');
+    }
+
+    const group = values.get('group');
+    const name = values.get('name')?.trim();
+    const subtitle = values.get('subtitle')?.trim() ?? '';
+    const description = values.get('description')?.trim();
+    const hidden = !values.has('visible');
+    if (!Object.hasOwn(courseGroups, group) || !name || name.length > 120 || subtitle.length > 160 || !description || description.length > 2000) return false;
+    const rates = {};
+    const links = {};
+    for (const term of Object.keys(coursePeriods)) {
+      const price = values.get(`price-${term}`)?.trim() ?? '';
+      const link = values.get(`link-${term}`)?.trim() ?? '';
+      if (!price && !link) continue;
+      if (!/^\d+(?:\.\d{1,2})?$/.test(price) || Number(price) < 1 || Number(price) > 1e6) return false;
+      if (link || !hidden) {
+        const url = link.length <= 2048 ? URL.parse(link) : null;
+        if (url?.protocol !== 'https:' || url.username || url.password) return false;
+        links[term] = url.href;
+      }
+      rates[term] = Math.round(Number(price) * 100);
+    }
+    if (!Object.keys(rates).length) return false;
+    const entry = { group, name, subtitle, description, hidden, rates, links };
+    return saveEdits(db, 'catalog', revision, { ...published, [id || `course-${randomUUID()}`]: entry }, 'publish');
+  }
+
   function promoEditor() {
-    const courses = siteCourses(db);
+    const courses = siteCourses(db, { includeHidden: true });
     const promos = db.prepare('SELECT * FROM site_promos ORDER BY id DESC').all();
     function promoForm(promo) {
       const option = (value, label) => `<option value="${html(value)}"${promo.scope === value ? ' selected' : ''}>${html(label)}</option>`;
@@ -87,7 +159,7 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
     const percent = Number(values.get('percent'));
     const scope = values.get('scope');
     const end = values.get('ends_on');
-    const courses = siteCourses(db);
+    const courses = siteCourses(db, { includeHidden: true });
     const [course, term] = (scope || '').split('.');
     if (!Number.isSafeInteger(id) || id < 0 || !/^[\p{L}\p{N}_-]{1,48}$/u.test(code ?? '') || !Number.isInteger(percent) || percent < 1 || percent > 99
       || (scope !== '' && !(Object.hasOwn(courses, course) && (scope === course || (Object.hasOwn(courses[course][1], term) && scope === `${course}.${term}`))))
@@ -113,7 +185,8 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
 
   function panel(tab, notice = '', status = 200) {
     const nav = Object.entries(tabs).map(([key, name]) => `<a href="${route}?tab=${key}" ${tab === key ? 'aria-current="page"' : ''}>${name}</a>`).join('');
-    const content = tab === 'orders' ? ordersPage() : tab === 'promos' ? promoEditor() : editor(tab);
+    const render = { courses: courseEditor, promos: promoEditor, orders: ordersPage, prices: editor, texts: editor };
+    const content = render[tab](tab);
     return page(tabs[tab], `<header><p class="brand">EAZY FITNESS</p><h1>Управление сайтом</h1><form method="post" action="${route}/logout"><button class="secondary">Выйти</button></form></header><nav aria-label="Разделы панели">${nav}</nav><h2>${tabs[tab]}</h2>${notice ? `<p class="notice" role="status">${html(notice)}</p>` : ''}${content}`, status);
   }
 
@@ -152,9 +225,10 @@ export function createAdmin({ db, ordersDb, password, origin, route }) {
 
     const selected = url.searchParams.get('tab');
     const tab = Object.hasOwn(tabs, selected) ? selected : 'prices';
-    if (request.method === 'GET') return panel(tab, ({ draft:'Черновик сохранён.', publish:'Изменения опубликованы.', promo:'Промокод сохранён.' })[url.searchParams.get('saved')] || '');
+    if (request.method === 'GET') return panel(tab, ({ draft:'Черновик сохранён.', publish:'Изменения опубликованы.', promo:'Промокод сохранён.', course:'Каталог обновлён.' })[url.searchParams.get('saved')] || '');
     if (request.method !== 'POST' || url.pathname !== route || tab === 'orders') return new Response(null, { status: 405, headers });
     const form = new URLSearchParams(await request.text());
+    if (tab === 'courses') return storeCourse(form) ? redirect(`${route}?tab=courses&saved=course`) : panel(tab, 'Каталог изменился или поля заполнены неверно. Проверь цены и ссылки HTTPS для опубликованных тарифов.', 422);
     if (tab === 'promos') return storePromo(form) ? redirect(`${route}?tab=promos&saved=promo`) : panel(tab, 'Проверь данные. Промокод должен быть уникальным.', 422);
     return storeEditor(tab, form) ? redirect(`${route}?tab=${tab}&saved=${form.get('action')}`) : panel(tab, 'Данные изменились или заполнены неверно. Проверь поля и повтори сохранение.', 409);
   }

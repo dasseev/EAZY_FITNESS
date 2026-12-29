@@ -8,7 +8,7 @@ import { dirname, extname, isAbsolute, resolve, sep } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createAdmin } from './admin.mjs';
 import checkout from './checkout.mjs';
-import { openSiteData, renderSite, siteCourses } from './site-data.mjs';
+import { openSiteData, renderCoursePicker, renderSite, siteCourses } from './site-data.mjs';
 
 const port = Number(process.env.PORT || 8780);
 const listenHost = process.env.HOST || '127.0.0.1';
@@ -40,7 +40,7 @@ const publicRoot = await realpath(fileURLToPath(new URL('../prototype', import.m
 const stylesheet = await readFile(new URL('../prototype/assets/admin.css', import.meta.url));
 const previewScript = await readFile(new URL('../prototype/assets/admin-preview.js', import.meta.url));
 const html = (content, headers) => new Response(content, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...headers } });
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.otf': 'font/otf' };
 
 async function serve(request, url, client) {
   const path = url.pathname;
@@ -61,7 +61,8 @@ async function serve(request, url, client) {
   }
   if (path === '/checkout.html') {
     const template = await readFile(resolve(publicRoot, 'checkout.html'), 'utf8');
-    return html(template.replace('name="checkout-api" content=""', 'name="checkout-api" content="/api/checkout"'), { 'Cache-Control': 'no-cache' });
+    const page = renderCoursePicker(template, db).replace('name="checkout-api" content=""', 'name="checkout-api" content="/api/checkout"');
+    return html(page, { 'Cache-Control': 'no-cache' });
   }
   if (!/^\/(?:assets\/[a-z0-9./_-]+|styles\.css|app\.js|checkout\.js|admin-demo\.html)$/i.test(path)) return new Response(null, { status: 404 });
   const type = mime[extname(path)];
